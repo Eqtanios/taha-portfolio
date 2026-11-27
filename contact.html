@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Mustafa Taha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* VOICE: an open door — short, direct.
+   IDEA: the closing shot of the film: standing inside the ring, inviting you in.
+   PICTURE: full-body ring portrait as the page ground.
+   COLOUR and TYPE: graphite, chrome-white ring, cobalt rim; Inter 900/300.
+   LAYOUT: headline + details on the dark left, contact buttons below. */
+.stage{position:relative;min-height:calc(100vh - 66px);display:flex;align-items:center;overflow:hidden}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,10,.95) 0,rgba(5,6,10,.7) 42%,rgba(5,6,10,0) 70%)}
+.in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:56px max(5vw,16px)}
+.box{max-width:520px}
+.lines{list-style:none;margin:28px 0;padding:0;display:grid;gap:14px}
+.lines li{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:baseline}
+.lines span{font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.lines a,.lines b{font-weight:400;font-size:18px;color:var(--on);text-decoration:none;white-space:nowrap}
+.lines a{border-bottom:1px solid var(--cobalt);justify-self:start}
+.lines a:hover{color:var(--cobalt)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+@media(max-width:760px){
+  .stage{flex-direction:column;align-items:stretch}
+  .stage>img{position:relative;height:52vh;object-position:68% 50%}
+  .stage::after{background:linear-gradient(180deg,rgba(5,6,10,0) 25%,rgba(5,6,10,1) 52vh)}
+  .in{margin-top:-80px;padding-top:0}
+}
+</style>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Mustafa Taha, home"><svg viewBox="0 0 127.21 69.99" fill="currentColor" aria-hidden="true"><polygon points="91.58 .03 65.58 .03 65.58 17.11 86.85 17.11 86.85 69.99 105.95 69.99 105.95 17.11 91.58 .03"/><polygon points="0 69.99 20.61 69.99 20.61 17.11 41.33 17.11 41.33 69.99 61.63 69.99 61.63 .03 0 .03 0 69.99"/><rect x="105.95" width="21.26" height="17.11"/></svg></a>
+  <nav aria-label="Pages"><ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main class="stage">
+  <img src="frames/key04.webp" alt="Mustafa Taha standing inside a glowing ring">
+  <div class="in"><div class="box">
+    <p class="kicker">Contact</p>
+    <h1 class="page">Let’s build<span>something</span></h1>
+    <p class="lede">I’m always open to new collaborations, creative challenges and professional networking.</p>
+    <ul class="lines">
+      <li><span>Email</span><a href="mailto:eqvleb@gmail.com">eqvleb@gmail.com</a></li>
+      <li><span>Phone</span><a href="tel:+966542400268">+966 54 240 0268</a></li>
+      <li><span>Based in</span><b>Jeddah, Saudi Arabia</b></li>
+    </ul>
+    <div class="acts">
+      <a class="btn" href="mailto:eqvleb@gmail.com?subject=Project%20enquiry">Email me</a>
+      <a class="btn ghost" href="https://wa.me/966542400268" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="tel:+966542400268">Call</a>
+    </div>
+  </div></div>
+</main>
+
+<script src="motion.js" defer></script>
+</body>
+</html>

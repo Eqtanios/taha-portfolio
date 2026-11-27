@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Mustafa Taha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="player.css">
+<style>
+/* VOICE: a curator's index — quiet, exact, the work does the talking.
+   IDEA: a gallery wall of finished pieces, one featured room (Stars Smile), then the rest by craft.
+   PICTURE: the work itself — a large featured card, an even grid, a numbered gallery viewer.
+   COLOUR and TYPE: graphite ground, one cobalt spark; Inter 900/300.
+   LAYOUT: title, featured Stars Smile band, filter chips, grid; gallery dialog with numbered strip. */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:32px}
+.count{color:var(--muted);font-size:15px;margin:0}
+.draft{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--body);cursor:pointer;min-height:44px}
+.draft input{width:18px;height:18px;accent-color:#6f93f0}
+.feature{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--edge);border-radius:28px;overflow:hidden;background:var(--panel);margin-bottom:40px;text-decoration:none}
+.feature .mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#000;min-height:360px}
+.feature .mosaic img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:9/16}
+.feature .txt{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.feature h2{margin:0;font-weight:900;font-size:clamp(32px,4.4vw,60px);line-height:.95;text-transform:uppercase}
+.feature h2 span{display:block;font-weight:300;font-size:.48em;margin-top:8px}
+.feature p{margin:0;color:var(--body);max-width:48ch}
+.stats{display:flex;gap:28px;margin:6px 0 4px}
+.stats b{display:block;font-size:28px;font-weight:900}
+.stats span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chip{min-height:44px;padding:0 18px;border-radius:9999px;border:1px solid var(--edge);background:transparent;color:var(--body);font:400 14px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--muted);color:var(--on)}
+.chip[aria-pressed=true]{background:var(--on);color:#05060a;border-color:var(--on);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,24px);list-style:none;margin:0;padding:0}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--panel-2);border:1px solid var(--hair)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb img{transform:scale(1.04)}
+.badge{position:absolute;right:10px;bottom:10px;background:rgba(5,6,10,.72);border:1px solid var(--edge);border-radius:9999px;padding:4px 10px;font-size:12px;color:var(--on)}
+.tile{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 70% 30%,#1b2233,#0b0d12 70%)}
+.tile b{font-weight:900;font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.meta strong{font-weight:600;font-size:16px}
+.meta span{color:var(--muted);font-size:13px;white-space:nowrap}
+.sub{color:var(--body);font-size:14px;margin:2px 0 0}
+.tag{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--cobalt)}
+dialog{border:1px solid var(--edge);border-radius:24px;background:var(--panel);color:var(--on);padding:0;width:min(1200px,96vw);max-height:94vh;overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:min(88vh,860px)}
+.stage{position:relative;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.view{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden}
+.view img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.view .vp{max-height:100%;height:100%}
+.num{position:absolute;left:14px;top:14px;z-index:3;background:var(--cobalt);color:#05060a;font-weight:900;font-size:14px;border-radius:9999px;padding:4px 12px}
+.nav-b{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:rgba(5,6,10,.6);color:var(--on);font-size:20px;cursor:pointer}
+.nav-b:hover{background:rgba(5,6,10,.9)}
+.prev{left:12px}.next{right:12px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#05060a;scroll-snap-type:x mandatory}
+.strip button{position:relative;flex:none;width:76px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#111;cursor:pointer;scroll-snap-align:start}
+.strip button[aria-current=true]{border-color:var(--cobalt)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip i{position:absolute;left:3px;top:3px;font:600 10px Inter,sans-serif;font-style:normal;background:rgba(5,6,10,.8);border-radius:4px;padding:1px 4px;color:#fff}
+.strip .play::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000}
+.info{padding:28px 24px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.info h2{margin:0;font-weight:900;font-size:26px;line-height:1.05;text-transform:uppercase}
+.info p{margin:0;color:var(--body)}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 0;font-size:14px}
+.info dt{color:var(--muted)}.info dd{margin:0}
+.x{margin-top:auto}
+body:not(.drafting) .num,body:not(.drafting) .strip i,body:not(.drafting) .badge{display:none}
+@media(max-width:860px){.feature{grid-template-columns:1fr}.feature .mosaic{min-height:0}.dlg{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:92vh}.info{max-height:34vh;padding:18px}}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+</style>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body class="drafting">
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Mustafa Taha, home"><svg viewBox="0 0 127.21 69.99" fill="currentColor" aria-hidden="true"><polygon points="91.58 .03 65.58 .03 65.58 17.11 86.85 17.11 86.85 69.99 105.95 69.99 105.95 17.11 91.58 .03"/><polygon points="0 69.99 20.61 69.99 20.61 17.11 41.33 17.11 41.33 69.99 61.63 69.99 61.63 .03 0 .03 0 69.99"/><rect x="105.95" width="21.26" height="17.11"/></svg></a>
+  <nav aria-label="Pages"><ul>
+    <li><a href="about.html">About</a></li>
+    <li><a href="work.html" aria-current="page">Work</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <p class="kicker">Selected projects 2023 – 2026</p>
+      <h1 class="page">Work</h1>
+    </div>
+    <div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <label class="draft"><input type="checkbox" id="draftToggle" checked> Show draft numbers</label>
+    </div>
+  </div>
+
+  <a class="feature" href="starssmile.html" aria-label="Stars Smile — featured case study">
+    <div class="mosaic" id="ssMosaic" aria-hidden="true"></div>
+    <div class="txt">
+      <p class="kicker">Featured · In-house since Jan 2025</p>
+      <h2>Stars Smile<span>Dermatology &amp; Dental Clinics</span></h2>
+      <p>Doctor films, treatment stories, launch campaigns and offers — 3D, motion and social for one of Jeddah’s leading clinic groups.</p>
+      <div class="stats"><div><b id="ssV">0</b><span>Films</span></div><div><b id="ssP">0</b><span>Campaign posts</span></div></div>
+      <span class="btn" style="align-self:flex-start">Open the case study</span>
+    </div>
+  </a>
+
+  <ul class="chips" id="chips" aria-label="Filter by discipline"></ul>
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="stage">
+      <div class="view" id="view"></div>
+      <div class="strip" id="strip" aria-label="All media in this project"></div>
+    </div>
+    <div class="info">
+      <p class="kicker" id="dlg-cat"></p>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-desc"></p>
+      <dl><dt>Client</dt><dd id="dlg-client"></dd><dt>Year</dt><dd id="dlg-year"></dd><dt>Scope</dt><dd id="dlg-scope"></dd><dt>Media</dt><dd id="dlg-n"></dd></dl>
+      <button class="btn ghost x" id="dlg-close" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <span>© 2026 Mustafa Taha · Jeddah, Saudi Arabia</span>
+  <span><a href="about.html">About</a> · <a href="contact.html">Contact</a></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="player.js"></script>
+<script>
+{
+const CATS = ['All','Branding','Social media','3D & product','Motion','Print & editorial'];
+const P = window.PROJECTS, SS = window.STARSSMILE;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const initials = t => t.replace(/[^A-Za-z0-9 ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const isVid = m => m.endsWith('.mp4');
+const thumbOf = m => isVid(m) ? m.replace('.mp4','.jpg') : m;
+const pad = n => String(n).padStart(2,'0');
+
+// draft toggle
+const dt = document.getElementById('draftToggle');
+try { if (localStorage.getItem('mt-draft') === '0') dt.checked = false; } catch {}
+const applyDraft = () => { document.body.classList.toggle('drafting', dt.checked); try { localStorage.setItem('mt-draft', dt.checked ? '1' : '0'); } catch {} };
+dt.addEventListener('change', applyDraft); applyDraft();
+
+// featured mosaic
+document.getElementById('ssMosaic').innerHTML = SS.videos.slice(0,3).map(v => `<img src="${esc(thumbOf(v))}" alt="" loading="lazy">`).join('');
+document.getElementById('ssV').textContent = SS.videos.length;
+document.getElementById('ssP').textContent = SS.posts.length;
+
+const grid = document.getElementById('grid'), chips = document.getElementById('chips'), count = document.getElementById('count');
+let cur = 'All';
+chips.innerHTML = CATS.map(c => `<li><button class="chip" type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button></li>`).join('');
+function draw() {
+  const list = P.map((p,i)=>({...p,i})).filter(p => cur==='All' || p.c===cur);
+  grid.innerHTML = list.map(p => `<li><button class="card" type="button" data-i="${p.i}" aria-label="${esc(p.t)}, ${esc(p.c)}">
+    <div class="thumb">${p.media.length ? `<img src="${esc(thumbOf(p.media[0]))}" alt="" loading="lazy">` : `<div class="tile"><b>${esc(initials(p.t))}</b></div>`}
+    ${p.media.length ? `<span class="badge">${p.media.length} item${p.media.length>1?'s':''}</span>` : ''}</div>
+    <div class="meta"><strong>${esc(p.t)}</strong><span>${p.y}</span></div>
+    <p class="sub">${esc(p.scope)}</p><span class="tag">${esc(p.c)}</span></button></li>`).join('');
+  count.textContent = `${list.length + (cur==='All'||cur==='Social media'||cur==='Motion' ? 1 : 0)} projects`;
+  chips.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.c===cur));
+}
+chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.c; draw(); });
+
+// gallery
+const dlg = document.getElementById('dlg'), view = document.getElementById('view'), strip = document.getElementById('strip');
+let proj = null, idx = 0;
+function show(i) {
+  const m = proj.media; if (!m.length) return;
+  idx = (i + m.length) % m.length;
+  window.MTPlayer.stopAll();
+  const src = m[idx];
+  view.innerHTML = `<span class="num">#${pad(idx+1)}</span>` +
+    (isVid(src) ? window.MTPlayer.html(src, thumbOf(src), `${proj.t} video ${idx+1}`) : `<img src="${esc(src)}" alt="${esc(proj.t)} — item ${idx+1}">`) +
+    (m.length > 1 ? `<button class="nav-b prev" type="button" aria-label="Previous">‹</button><button class="nav-b next" type="button" aria-label="Next">›</button>` : '');
+  window.MTPlayer.mount(view);
+  strip.querySelectorAll('button').forEach((b,k) => b.setAttribute('aria-current', k===idx));
+  strip.children[idx]?.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.card'); if (!b) return;
+  proj = P[+b.dataset.i];
+  document.getElementById('dlg-title').textContent = proj.t;
+  document.getElementById('dlg-cat').textContent = proj.c;
+  document.getElementById('dlg-desc').textContent = proj.d;
+  document.getElementById('dlg-client').textContent = proj.client;
+  document.getElementById('dlg-year').textContent = proj.y;
+  document.getElementById('dlg-scope').textContent = proj.scope;
+  document.getElementById('dlg-n').textContent = proj.media.length ? `${proj.media.length} (numbered #01–#${pad(proj.media.length)})` : 'Coming soon';
+  strip.innerHTML = proj.media.map((m,k) => `<button type="button" class="${isVid(m)?'play':''}" data-k="${k}" aria-label="Item ${k+1}"><img src="${esc(thumbOf(m))}" alt="" loading="lazy"><i>${pad(k+1)}</i></button>`).join('');
+  view.innerHTML = proj.media.length ? '' : `<div class="tile" style="position:relative;width:100%;height:100%"><b>${esc(initials(proj.t))}</b></div>`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  if (proj.media.length) show(0);
+});
+view.addEventListener('click', e => { if (e.target.closest('.prev')) show(idx-1); else if (e.target.closest('.next')) show(idx+1); });
+strip.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.k); });
+dlg.addEventListener('keydown', e => { if (!proj) return; if (e.key==='ArrowRight') show(idx+1); if (e.key==='ArrowLeft') show(idx-1); });
+const close = () => { window.MTPlayer.stopAll(); dlg.close(); };
+document.getElementById('dlg-close').addEventListener('click', close);
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+dlg.addEventListener('close', () => window.MTPlayer.stopAll());
+
+const fromHash = () => { const m = {branding:'Branding','social-media':'Social media','3d':'3D & product',motion:'Motion',print:'Print & editorial'}; cur = m[location.hash.slice(1)] || 'All'; draw(); };
+addEventListener('hashchange', fromHash); fromHash();
+}
+</script>
+<script src="motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* Motion + glass layer. Bezier curves:
+   --ease-out  quick start, long soft settle (hover in)
+   --spring    slight overshoot (lift, select)
+   --press     symmetric, for press and release */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--press:cubic-bezier(.4,0,.2,1);
+  --glass-hi:rgba(255,255,255,.10);--glass-edge-hi:rgba(255,255,255,.28)}
+
+/* Shared specular sheen that follows the pointer (motion.js sets --mx/--my) */
+.btn,.chip,.card .thumb,.feature,.work li{position:relative;isolation:isolate}
+.btn::after,.chip::after,.card .thumb::after,.feature::after,.films li::after,.posts li::after,.work li::after,.nav-b::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),rgba(111,147,240,.10) 40%,transparent 70%);
+  transition:opacity .45s var(--ease-out)}
+
+/* Buttons: frosted glass pills */
+.btn{background:rgba(233,234,236,.92);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .5s var(--spring),box-shadow .5s var(--ease-out),background .4s var(--ease-out),border-color .4s var(--ease-out)}
+.btn.ghost,.ghost{background:rgba(255,255,255,.06);border:1px solid var(--edge);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.chip{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(255,255,255,.04)!important;
+  transition:transform .45s var(--spring),background .4s var(--ease-out),color .3s var(--ease-out),border-color .4s var(--ease-out),box-shadow .45s var(--ease-out)}
+.chip[aria-pressed=true]{background:rgba(233,234,236,.92)!important;color:#05060a;box-shadow:0 6px 20px rgba(111,147,240,.25),inset 0 1px 0 #fff;animation:pick .55s var(--spring)}
+@keyframes pick{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.nav ul a{transition:color .35s var(--ease-out),box-shadow .45s var(--ease-out)}
+.nav ul a:not([aria-current=page]){box-shadow:inset 0 0 0 transparent}
+
+/* Project cards */
+.card{transition:transform .6s var(--spring)}
+.card .thumb{transition:border-color .5s var(--ease-out),box-shadow .6s var(--ease-out),transform .6s var(--spring);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card .thumb img{transition:transform .9s var(--ease-out),filter .6s var(--ease-out)!important}
+.card .meta strong{transition:color .35s var(--ease-out)}
+.badge{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(5,6,10,.45)!important;transition:transform .5s var(--spring),background .4s var(--ease-out)}
+.feature{transition:transform .6s var(--spring),border-color .5s var(--ease-out),box-shadow .6s var(--ease-out)}
+.feature .mosaic img{transition:transform .9s var(--ease-out)}
+.films li,.posts li{transition:transform .55s var(--spring),border-color .5s var(--ease-out),box-shadow .6s var(--ease-out)}
+.posts img{transition:transform .9s var(--ease-out)}
+.work li{border-radius:16px;margin:0 -12px;padding-left:12px!important;padding-right:12px!important;transition:background .45s var(--ease-out),transform .5s var(--spring)}
+.work li em{transition:letter-spacing .5s var(--ease-out)}
+.nav-b{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(255,255,255,.08)!important;transition:background .35s var(--ease-out)}
+.strip button{transition:transform .45s var(--spring),border-color .35s var(--ease-out),opacity .35s var(--ease-out)}
+.strip button[aria-current=true]{transform:translateY(-3px)}
+dialog[open]{animation:dlgIn .6s var(--ease-out)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.view img{animation:viewIn .55s var(--ease-out)}
+@keyframes viewIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+
+@media (hover:hover){
+  .btn:hover,.chip:hover{transform:translateY(-2px)}
+  .btn:hover{box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 #fff}
+  .btn.ghost:hover,.ghost:hover{background:rgba(255,255,255,.12);border-color:var(--glass-edge-hi)}
+  .chip:hover{border-color:var(--glass-edge-hi)!important;color:var(--on)}
+  .chip[aria-pressed=true]:hover{color:#05060a}
+  .btn:hover::after,.chip:hover::after,.card:hover .thumb::after,.feature:hover::after,.films li:hover::after,.posts li:hover::after,.work li:hover::after,.nav-b:hover::after{opacity:1}
+  .card:hover{transform:translateY(-6px)}
+  .card:hover .thumb{border-color:rgba(111,147,240,.55);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(111,147,240,.25)}
+  .card:hover .thumb img{transform:scale(1.06)!important}
+  .card:hover .meta strong{color:var(--cobalt)}
+  .card:hover .badge{transform:translateY(-3px);background:rgba(111,147,240,.35)!important}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(111,147,240,.5);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .feature:hover .mosaic img{transform:scale(1.04)}
+  .films li:hover,.posts li:hover{transform:translateY(-5px);border-color:rgba(111,147,240,.5);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+  .posts li:hover img{transform:scale(1.03)}
+  .work li:hover{background:rgba(255,255,255,.06);transform:translateX(4px)}
+  .work li:hover em{letter-spacing:.09em}
+  .strip button:hover{transform:translateY(-3px)}
+}
+.btn:active,.chip:active{transform:scale(.96)!important;transition-duration:.15s;transition-timing-function:var(--press)}
+.card:active{transform:scale(.985)!important;transition:transform .15s var(--press)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition-duration:.01ms!important}.card .thumb{transform:none!important}}
