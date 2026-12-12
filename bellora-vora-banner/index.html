@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bellora × Vora Banner</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#eee4cf;color:#242b23;font:16px/1.7 "Thmanyah Serif Display","Noto Naskh Arabic",serif;
+ padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px;margin:8px 0 4px;font-weight:500} p.note{margin:0 0 16px;color:#3f493e;max-width:60ch}
+.replay{display:block;margin:18px auto 0;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #af9670;background:#fdfcfa;color:#242b23;font:inherit;cursor:pointer}
+.sp{height:40vh}
+</style></head><body>
+<h1>معاينة البانر</h1><p class="note">نسخة CSS من تكوين أفتر إفكتس: يشتغل الضوء، تتحرك الموديل، يتكوّن الزجاج ويظهر النص مرة واحدة ثم يثبت.</p>
+<!-- Bellora x Vora banner. Paste into an Elementor "HTML" widget (or any page).
+     Upload the assets/ folder + the .css/.js next to it and adjust the paths if needed.
+     REPLACE the Vora href with Vora's real booking link. -->
+<link rel="stylesheet" href="bellora-vora-banner.css">
+<div class="bv" role="group" aria-label="بيلورا وفورا">
+  <img class="bv__bg" src="assets/bg.jpg" alt="" width="1080" height="1440">
+
+  <!-- lower half: Vora -->
+  <a class="bv__half bv__half--low" href="https://voralounge.net/ar/menu/" aria-label="فورا: احجز طاولتك">
+    <img class="bv__at bv__dish" src="assets/dish_hero.webp" alt="" width="647" height="524">
+    <div class="bv__glass bv__glass--low"><img src="assets/glass_vora.webp" alt="" width="461" height="311"><span class="bv__sheen"></span></div>
+    <div class="bv__panel bv__panel--low">
+      <div class="bv__row bv__row--a"></div>
+      <div class="bv__row bv__row--b">
+        <p class="bv__t bv__eyebrow">مطعم ولاونج · جدة</p>
+        <p class="bv__t bv__title">فورا</p>
+        <p class="bv__t bv__cta">احجز طاولتك ←</p>
+      </div>
+    </div>
+  </a>
+
+  <!-- upper half: Bellora -->
+  <a class="bv__half bv__half--up" href="https://bellora.info/ar" target="_blank" rel="noopener" aria-label="عيادات بيلورا: احجز استشارتك">
+    <div class="bv__glass bv__glass--up"><img src="assets/glass_bellora.webp" alt="" width="461" height="463"><span class="bv__sheen"></span></div>
+    <div class="bv__at bv__model" data-base="assets/"></div>
+    <div class="bv__panel bv__panel--up">
+      <div class="bv__row bv__row--a"><p class="bv__t bv__eyebrow">عيادات بيلورا</p></div>
+      <div class="bv__row bv__row--b">
+        <p class="bv__t bv__title">جمالك بثقة هادئة</p>
+        <p class="bv__t bv__cta">احجز استشارتك ←</p>
+      </div>
+    </div>
+  </a>
+
+  <span class="bv__sweep"></span><span class="bv__vig"></span><span class="bv__grain"></span>
+
+  <!-- glass displacement that settles once -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="bvWarpUp" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="bvWarpLow" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+</div>
+<script src="bellora-vora-banner.js" defer></script>
+
+<button class="replay" type="button" onclick="document.querySelector('.bv').bvReplay&&document.querySelector('.bv').bvReplay()">إعادة التشغيل</button>
+<div class="sp"></div>
+</body></html>
