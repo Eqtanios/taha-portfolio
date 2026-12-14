@@ -65,6 +65,8 @@
 .bv__eyebrow{font-weight:400;color:#d4bf9d;--s:30}
 .bv__title{font-weight:500;color:#fbf6ea;--s:50;line-height:1.2}
 .bv__panel--low .bv__title{--s:70;margin:calc(6 * var(--u)) 0}
+/* Vora's own logo (traced to vector from their file), in place of the Arabic name */
+.bv__logo{display:block;width:calc(300 * var(--u));height:auto;margin-bottom:calc(14 * var(--u))}
 .bv__cta{font-weight:300;color:#f4f0e4;--s:28;margin-top:calc(10 * var(--u))}
 
 /* 6. finishing: one light sweep, vignette, film grain (never block taps) */
@@ -85,7 +87,8 @@
 .bv-js:not(.is-play) .bv__model,
 .bv-js:not(.is-play) .bv__dish,
 .bv-js:not(.is-play) .bv__glass,
-.bv-js:not(.is-play) .bv__t{opacity:0}
+.bv-js:not(.is-play) .bv__t,
+.bv-js:not(.is-play) .bv__logo{opacity:0}
 .bv-js:not(.is-play) .bv__bg{filter:brightness(.22)}
 
 /* background: light turns on (AE exposure -2.2 -> 0, 0.1-1.2s) + slow push-in */
@@ -117,8 +120,7 @@
 .bv-js.is-play .bv__panel--up .bv__eyebrow{animation-delay:1.8s}
 .bv-js.is-play .bv__panel--up .bv__title{animation-delay:1.9s}
 .bv-js.is-play .bv__panel--up .bv__cta{animation-delay:2s}
-.bv-js.is-play .bv__panel--low .bv__eyebrow{animation-delay:2.05s}
-.bv-js.is-play .bv__panel--low .bv__title{animation-delay:2.15s}
+.bv-js.is-play .bv__logo{animation:bv-text 1.4s var(--ease) 2.05s both}
 .bv-js.is-play .bv__panel--low .bv__cta{animation-delay:2.25s}
 @keyframes bv-text{from{opacity:0;translate:0 calc(12 * var(--u))}to{opacity:1;translate:0 0}}
 
@@ -128,7 +130,7 @@
 
 /* reduced motion: final frame, no animation */
 @media (prefers-reduced-motion:reduce){
-  .bv-js .bv__model,.bv-js .bv__dish,.bv-js .bv__glass,.bv-js .bv__t{opacity:1!important;animation:none!important}
+  .bv-js .bv__model,.bv-js .bv__dish,.bv-js .bv__glass,.bv-js .bv__t,.bv-js .bv__logo{opacity:1!important;animation:none!important}
   .bv-js .bv__bg{filter:none!important;animation:none!important}
   .bv__sweep,.bv__sheen{animation:none!important;opacity:0!important}
 }
