@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown to 19 December</title>
+<meta name="claude:search" content="A live countdown timer to 12:00 PM on 19 December 2026 (Riyadh time). Large days, hours, minutes and seconds tick down on a deep green field with gold digits. At the moment it is live for two hours, then shows that it has ended.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f2e27,#081a16);--ink:#f3ecdc;--mute:light-dark(#b9c7bf,#93a69c);--gold:#d9b872;--cell:light-dark(#163d34,#0f2621)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{width:100%;max-width:960px;text-align:center}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.05;font-weight:800;margin:0 0 10px}
+.when{color:var(--mute);margin:0 0 36px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px)}
+.c{background:var(--cell);border-radius:16px;padding:clamp(14px,3vw,28px) 6px}
+.n{display:block;font-weight:800;font-size:clamp(40px,11vw,104px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.l{display:block;margin-top:8px;color:var(--mute);font-size:clamp(13px,2vw,16px)}
+.status{margin:32px 0 0;font-size:clamp(17px,3vw,22px);font-weight:500}
+.status b{color:var(--gold)}
+.live .c{outline:2px solid var(--gold)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5a4e;margin-inline-end:8px;animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+.ended .grid{opacity:.35}
+.local{color:var(--mute);font-size:14px;margin-top:14px}
+</style>
+<main id="m">
+  <h1 id="t">Countdown</h1>
+  <p class="when">Saturday, 19 December 2026 · 12:00 PM Riyadh time (GMT+3)</p>
+  <div class="grid">
+    <div class="c"><span class="n" id="d">--</span><span class="l">Days</span></div>
+    <div class="c"><span class="n" id="h">--</span><span class="l">Hours</span></div>
+    <div class="c"><span class="n" id="mi">--</span><span class="l">Minutes</span></div>
+    <div class="c"><span class="n" id="s">--</span><span class="l">Seconds</span></div>
+  </div>
+  <p class="status" id="st"></p>
+  <p class="local" id="lo"></p>
+</main>
+<script>
+{
+  const START=Date.parse('2026-12-19T12:00:00+03:00'), END=START+2*3600e3;
+  const $=i=>document.getElementById(i), p=n=>String(n).padStart(2,'0');
+  try{$('lo').textContent='Your local time: '+new Date(START).toLocaleString([], {weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}catch(e){}
+  const set=ms=>{const t=Math.max(0,Math.floor(ms/1000));$('d').textContent=p(Math.floor(t/86400));$('h').textContent=p(Math.floor(t%86400/3600));$('mi').textContent=p(Math.floor(t%3600/60));$('s').textContent=p(t%60)};
+  const tick=()=>{
+    const now=Date.now(), m=$('m');
+    if(now<START){m.className='';$('t').textContent='Countdown';set(START-now);$('st').textContent='';}
+    else if(now<END){m.className='live';$('t').textContent="It's time";set(END-now);$('st').innerHTML='<span class="dot"></span>Live now · <b>closes in</b> the time shown above';}
+    else{m.className='ended';$('t').textContent='This countdown has ended';set(0);$('st').textContent='Thanks for joining.';clearInterval(iv);}
+  };
+  tick(); const iv=setInterval(tick,250);
+}
+</script>
+</body>
+</html>
